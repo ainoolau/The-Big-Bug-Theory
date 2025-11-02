@@ -19,6 +19,9 @@ target/
 *.iml
 *.ipr
 
+### Ignora arquivos de configuração locais com senhas ###
+ src/main/resources/application-local.properties
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
