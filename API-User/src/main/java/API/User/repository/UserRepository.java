@@ -1,6 +1,5 @@
 package API.User.repository;
-
-import com.thebigbugtheory.finalproject.usersapi.entity.User;
+import API.User.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
