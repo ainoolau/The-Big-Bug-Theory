@@ -1,6 +1,8 @@
 package API.Valorant.controller;
 
-import com.thebigbugtheory.finalproject.valorantapi.client.ValorantClient;
+import API.Valorant.dto.GetAgentResponseDTO;
+import API.Valorant.client.ValorantClient;
+import API.Valorant.dto.GetWeaponResponseDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,8 +16,14 @@ public class ValorantController {
         this.valorantClient = valorantClient;
     }
 
-    @GetMapping({"/agents"})
-    public String getAgents() {
+    @GetMapping("/agents")
+    public GetAgentResponseDTO getAgents() {
         return this.valorantClient.getAgents();
     }
+
+    @GetMapping("/weapons")
+    public GetWeaponResponseDTO getWeapons() {
+        return this.valorantClient.getWeapons();
+    }
+
 }
