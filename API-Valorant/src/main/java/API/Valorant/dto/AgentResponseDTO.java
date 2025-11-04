@@ -1,4 +1,8 @@
 package API.Valorant.dto;
 
-public class ChooseName {
-}
+import java.util.List;
+
+public record AgentResponseDTO(
+        String name,
+        List<String> abilities
+) {}

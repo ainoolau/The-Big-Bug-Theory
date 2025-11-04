@@ -1,4 +1,5 @@
-package com.thebigbugtheory.finalproject.valorantapi.client;
+package API.Valorant.client;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
