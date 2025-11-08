@@ -23,7 +23,7 @@ public class UserMapper {
 
     public UserResponseDTO toResponseDTO(User entity) {
         return new UserResponseDTO(
-                entity.getId(),
+                entity.getUuid(),
                 entity.getName(),
                 entity.getEmail(),
                 entity.getRegistrationDateTime()
