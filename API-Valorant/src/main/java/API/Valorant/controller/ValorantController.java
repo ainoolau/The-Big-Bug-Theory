@@ -1,6 +1,7 @@
 package API.Valorant.controller;
 
 
+import API.Valorant.entity.Agent;
 import API.Valorant.entity.Weapon;
 import API.Valorant.service.ValorantService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,4 +23,10 @@ public class ValorantController {
     public Weapon getWeaponByUuid(@PathVariable UUID uuid) {
         return valorantService.getWeaponByUuid(uuid);
     }
+
+    @GetMapping("/agent/{uuid}")
+    public Agent getAgentByUuid(@PathVariable UUID uuid) {
+        return valorantService.getAgentByUuid(uuid);
+    }
+
 }
