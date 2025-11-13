@@ -1,4 +1,4 @@
 package API.Valorant.exception;
 
-public class UserCreationException {
+public class UserCreationException extends RuntimeException {
 }
