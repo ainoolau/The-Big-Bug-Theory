@@ -6,6 +6,7 @@ import API.User.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 import java.util.UUID;
@@ -18,7 +19,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<UserResponseDTO> create(@RequestBody UserCreateDTO dto) {
+    public ResponseEntity<UserResponseDTO> create(@RequestBody @Valid UserCreateDTO dto) {
         return ResponseEntity.ok(userService.create(dto));
     }
 
@@ -33,7 +34,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> update(@PathVariable UUID id, @RequestBody UserCreateDTO dto) {
+    public ResponseEntity<UserResponseDTO> update(@PathVariable UUID id, @RequestBody @Valid UserCreateDTO dto) {
         return ResponseEntity.ok(userService.update(id, dto));
     }
 

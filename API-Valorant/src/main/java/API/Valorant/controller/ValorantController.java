@@ -1,29 +1,32 @@
 package API.Valorant.controller;
 
-import API.Valorant.dto.GetAgentResponseDTO;
-import API.Valorant.client.ValorantClient;
-import API.Valorant.dto.GetWeaponResponseDTO;
+
+import API.Valorant.entity.Agent;
+import API.Valorant.entity.Weapon;
+import API.Valorant.service.ValorantService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/valorant")
 public class ValorantController {
-    private final ValorantClient valorantClient;
 
-    public ValorantController(ValorantClient valorantClient) {
-        this.valorantClient = valorantClient;
+    @Autowired
+    private ValorantService valorantService;
+
+    @GetMapping("/weapon/{uuid}")
+    public Weapon getWeaponByUuid(@PathVariable UUID uuid) {
+        return valorantService.getWeaponByUuid(uuid);
     }
 
-    @GetMapping("/agents")
-    public GetAgentResponseDTO getAgents() {
-        return this.valorantClient.getAgents();
-    }
-
-    @GetMapping("/weapons")
-    public GetWeaponResponseDTO getWeapons() {
-        return this.valorantClient.getWeapons();
+    @GetMapping("/agent/{uuid}")
+    public Agent getAgentByUuid(@PathVariable UUID uuid) {
+        return valorantService.getAgentByUuid(uuid);
     }
 
 }
