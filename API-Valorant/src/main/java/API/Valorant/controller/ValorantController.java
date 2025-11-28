@@ -4,6 +4,7 @@ package API.Valorant.controller;
 import API.Valorant.entity.Agent;
 import API.Valorant.entity.Weapon;
 import API.Valorant.service.ValorantService;
+import API.Valorant.service.ValorantWeaponService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,10 +21,19 @@ public class ValorantController {
     @Autowired
     private ValorantService valorantService;
 
-//    @GetMapping("/weapon/{uuid}")
-//    public Weapon getWeaponByUuid(@PathVariable UUID uuid) {
-//        return valorantService.getWeaponByUuid(uuid);
-//    }
+    @Autowired
+    private ValorantWeaponService valorantWeaponService;
+
+    @GetMapping("/weapons")
+    public List<Weapon> getAllWeapons() {
+        return valorantWeaponService.getAllWeapons();
+    }
+
+    @GetMapping("/weapon/{uuid}")
+    public Weapon getWeaponByUuid(@PathVariable String uuid) {
+        return valorantWeaponService.getWeaponByUuid(uuid);
+    }
+
 //
 //    @GetMapping("/agent/{uuid}")
 //    public Agent getAgentByUuid(@PathVariable UUID uuid) {
@@ -34,5 +44,6 @@ public class ValorantController {
 //    public List<Agent> getAllAgents() {
 //        return valorantService.getAllAgents();
 //    }
+
 
 }
