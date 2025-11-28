@@ -47,6 +47,7 @@ public class UserService {
         return userMapper.toResponseDTO(user);
     }
 
+
     @Transactional(readOnly = true)
     public List<UserResponseDTO> findAll() {
         return userMapper.toResponseDTOList(userRepository.findAll());

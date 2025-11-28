@@ -15,6 +15,7 @@ public class ApiExceptionHandler {
                 .body(e.getMessage());
     }
 
+
     @ExceptionHandler(UserCreationException.class)
     public ResponseEntity<String> handleCreation(UserCreationException e) {
         return ResponseEntity
