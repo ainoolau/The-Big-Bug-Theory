@@ -27,19 +27,17 @@ public class UserService {
     @Transactional
     public UserResponseDTO create(UserCreateDTO dto) {
 
-        // Email já cadastrado
         if (userRepository.existsByEmail(dto.email())) {
             throw new UserCreationException("E-mail já cadastrado");
         }
 
-        // Senha inválida (apesar do @Valid, a task pede exceção personalizada)
         if (dto.password() == null || dto.password().length() < 6) {
             throw new UserPasswordException("A senha deve ter pelo menos 6 caracteres");
         }
 
         User user = userMapper.toEntity(dto);
 
-        // Criptografa
+        // Criptografa a senha
         String encryptedPassword = passwordEncoder.encode(dto.password());
         user.setPassword(encryptedPassword);
 
@@ -65,7 +63,6 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("Usuário não encontrado"));
 
-        // valida nova senha
         if (dto.password() == null || dto.password().length() < 6) {
             throw new UserPasswordException("A nova senha deve ter pelo menos 6 caracteres");
         }
@@ -73,7 +70,7 @@ public class UserService {
         user.setName(dto.name());
         user.setEmail(dto.email());
 
-        // Recriptografa
+        // Recriptografa a senha
         String encryptedPassword = passwordEncoder.encode(dto.password());
         user.setPassword(encryptedPassword);
 

@@ -1,6 +1,5 @@
 package API.Valorant.exception;
 
-import feign.FeignException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -27,18 +26,11 @@ public class ApiExceptionHandler {
         return buildResponse(HttpStatus.UNAUTHORIZED, ex.getMessage());
     }
 
-    // trata erros da API do Valorant
-    @ExceptionHandler(FeignException.class)
-    public ResponseEntity<Object> handleFeignException(FeignException ex) {
-        HttpStatus status = HttpStatus.resolve(ex.status());
-        if (status == null) status = HttpStatus.INTERNAL_SERVER_ERROR;
-        return buildResponse(status, "Erro ao consultar API do Valorant: " + ex.getMessage());
-    }
-
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleGeneric(Exception ex) {
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno no servidor");
     }
+
 
     private ResponseEntity<Object> buildResponse(HttpStatus status, String message) {
         Map<String, Object> body = new HashMap<>();

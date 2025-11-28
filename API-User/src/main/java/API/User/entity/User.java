@@ -6,6 +6,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 @Table(name = "usuarios")
@@ -21,7 +22,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false, updatable = false)
-    private UUID id;
+    private UUID uuid;
 
     @Column(name = "nome", nullable = false)
     private String name;
@@ -35,4 +36,16 @@ public class User {
     @CreatedDate
     @Column(name = "data_e_hora_cadastro", nullable = false, updatable = false)
     private LocalDateTime registrationDateTime;
+
+    @Override
+    public boolean equals(Object otherObject) {
+        if (this == otherObject) return true;
+        if (!(otherObject instanceof User otherUser)) return false;
+        return Objects.equals(uuid, otherUser.uuid);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(uuid);
+    }
 }
