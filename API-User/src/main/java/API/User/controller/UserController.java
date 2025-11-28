@@ -7,10 +7,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
 import java.util.UUID;
 
+@Tag(name = "Users", description = "Endpoints para gerenciamento de usuários.")
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
