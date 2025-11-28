@@ -9,6 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class WeaponDataModel {
-    private Weapon weapon;
+    private Weapon data;
 }
 

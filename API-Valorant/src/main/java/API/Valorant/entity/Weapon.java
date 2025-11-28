@@ -10,4 +10,5 @@ import lombok.Setter;
 public class Weapon {
     private String displayName;
     private String category;
+    private String uuid;
 }

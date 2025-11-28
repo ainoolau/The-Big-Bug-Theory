@@ -2,6 +2,7 @@ package API.Valorant.service;
 
 import API.Valorant.entity.Weapon;
 import API.Valorant.model.AllWeaponsDataModel;
+import API.Valorant.model.WeaponDataModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,18 @@ public class ValorantWeaponService {
 
     public Weapon getWeaponByUuid(String uuid) {
         String url = baseUrl + "/weapons/" + uuid;
-        return restTemplate.getForObject(url, Weapon.class);
+        try {
+            WeaponDataModel response = restTemplate.getForObject(url, WeaponDataModel.class);
+            if (response != null) {
+                return response.getData();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
+
+
+
 
 }
