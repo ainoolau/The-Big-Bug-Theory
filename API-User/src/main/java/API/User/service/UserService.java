@@ -5,11 +5,9 @@ import API.User.dto.UserResponseDTO;
 import API.User.entity.User;
 import API.User.exception.UserCreationException;
 import API.User.exception.UserNotFoundException;
-import API.User.exception.UserPasswordException;
 import API.User.mapper.UserMapper;
 import API.User.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +20,6 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-    private final PasswordEncoder passwordEncoder;
 
     // cria um novo usuário com validações básicas
     @Transactional
@@ -31,16 +28,8 @@ public class UserService {
             throw new UserCreationException("E-mail já cadastrado");
         }
 
-        // valida senha mínima
-        if (dto.password() == null || dto.password().length() < 6) {
-            throw new UserPasswordException("A senha deve ter pelo menos 6 caracteres");
-        }
 
         User user = userMapper.toEntity(dto);
-
-        // criptografa a senha antes de salvar
-        String encryptedPassword = passwordEncoder.encode(dto.password());
-        user.setPassword(encryptedPassword);
 
         userRepository.save(user);
         return userMapper.toResponseDTO(user);
@@ -67,17 +56,11 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("Usuário não encontrado"));
 
-        // valida nova senha
-        if (dto.password() == null || dto.password().length() < 6) {
-            throw new UserPasswordException("A nova senha deve ter pelo menos 6 caracteres");
-        }
-
         user.setName(dto.name());
         user.setEmail(dto.email());
 
-        // recriptografa a senha
-        String encryptedPassword = passwordEncoder.encode(dto.password());
-        user.setPassword(encryptedPassword);
+        // Salva a nova senha como texto simples (raw password)
+        user.setPassword(dto.password());
 
         userRepository.save(user);
         return userMapper.toResponseDTO(user);

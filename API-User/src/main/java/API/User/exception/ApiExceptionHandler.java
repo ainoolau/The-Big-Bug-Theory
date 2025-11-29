@@ -23,12 +23,4 @@ public class ApiExceptionHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(e.getMessage());
     }
-
-    // trata erros relacionados a senha
-    @ExceptionHandler(UserPasswordException.class)
-    public ResponseEntity<String> handlePassword(UserPasswordException e) {
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(e.getMessage());
-    }
 }
