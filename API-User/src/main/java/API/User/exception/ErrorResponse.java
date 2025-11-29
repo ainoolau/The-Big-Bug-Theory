@@ -1,13 +1,18 @@
-package API.User.exceptions;
-
-import jakarta.servlet.http.HttpServletRequest;
-import lombok.*;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
+package API.User.exception;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
+
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Builder
 @Getter
