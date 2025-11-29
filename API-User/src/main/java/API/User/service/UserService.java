@@ -24,22 +24,21 @@ public class UserService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
+    // cria um novo usuário com validações básicas
     @Transactional
     public UserResponseDTO create(UserCreateDTO dto) {
-
-        // Email já cadastrado
         if (userRepository.existsByEmail(dto.email())) {
             throw new UserCreationException("E-mail já cadastrado");
         }
 
-        // Senha inválida (apesar do @Valid, a task pede exceção personalizada)
+        // valida senha mínima
         if (dto.password() == null || dto.password().length() < 6) {
             throw new UserPasswordException("A senha deve ter pelo menos 6 caracteres");
         }
 
         User user = userMapper.toEntity(dto);
 
-        // Criptografa
+        // criptografa a senha antes de salvar
         String encryptedPassword = passwordEncoder.encode(dto.password());
         user.setPassword(encryptedPassword);
 
@@ -47,12 +46,13 @@ public class UserService {
         return userMapper.toResponseDTO(user);
     }
 
-
+    // lista todos os usuários cadastrados
     @Transactional(readOnly = true)
     public List<UserResponseDTO> findAll() {
         return userMapper.toResponseDTOList(userRepository.findAll());
     }
 
+    // busca um usuário pelo ID
     @Transactional(readOnly = true)
     public UserResponseDTO findById(UUID id) {
         User user = userRepository.findById(id)
@@ -60,6 +60,7 @@ public class UserService {
         return userMapper.toResponseDTO(user);
     }
 
+    // atualiza os dados de um usuário
     @Transactional
     public UserResponseDTO update(UUID id, UserCreateDTO dto) {
 
@@ -74,7 +75,7 @@ public class UserService {
         user.setName(dto.name());
         user.setEmail(dto.email());
 
-        // Recriptografa
+        // recriptografa a senha
         String encryptedPassword = passwordEncoder.encode(dto.password());
         user.setPassword(encryptedPassword);
 
@@ -82,6 +83,7 @@ public class UserService {
         return userMapper.toResponseDTO(user);
     }
 
+    // remove um usuário pelo ID
     @Transactional
     public void delete(UUID id) {
         if (!userRepository.existsById(id)) {

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
+    // trata erro quando o usuário não é encontrado
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<String> handleNotFound(UserNotFoundException e) {
         return ResponseEntity
@@ -15,7 +16,7 @@ public class ApiExceptionHandler {
                 .body(e.getMessage());
     }
 
-
+    // trata falhas ao criar um usuário
     @ExceptionHandler(UserCreationException.class)
     public ResponseEntity<String> handleCreation(UserCreationException e) {
         return ResponseEntity
@@ -23,6 +24,7 @@ public class ApiExceptionHandler {
                 .body(e.getMessage());
     }
 
+    // trata erros relacionados a senha
     @ExceptionHandler(UserPasswordException.class)
     public ResponseEntity<String> handlePassword(UserPasswordException e) {
         return ResponseEntity
