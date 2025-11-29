@@ -24,7 +24,7 @@ public class ValorantWeaponController {
     }
 
     //getWeaponByUuid
-    @GetMapping("/{id}")
+    @GetMapping("/{uuid}")
     public Weapon getWeaponByID(@PathVariable String uuid){
         return valorantWeaponService.getWeaponByUuid(uuid);
     }
