@@ -1,5 +1,6 @@
 package API.User.controller;
 
+import API.User.dto.ErrorResponse;
 import API.User.dto.UserCreateDTO;
 import API.User.dto.UserResponseDTO;
 import API.User.service.UserService;
@@ -49,6 +50,11 @@ public class UserController {
         return ResponseEntity.ok(userService.update(id, dto));
     }
 
+    @Operation(summary = "Deleta um usuário pelo ID", description = "Remove um usuário existente do sistema usando seu UUID.")
+    @ApiResponse(responseCode = "204", description = "Usuário deletado com sucesso")
+    @ApiResponse(responseCode = "404", description = "Usuário não encontrado",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = ErrorResponse.class)))
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable UUID id) {
         userService.delete(id);
