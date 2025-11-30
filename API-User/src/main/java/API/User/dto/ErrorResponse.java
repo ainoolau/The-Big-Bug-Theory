@@ -1,4 +1,4 @@
-package API.User.exception;
+package API.User.dto;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
