@@ -13,7 +13,11 @@ import java.util.List;
 @RequestMapping("/api/valorant/agents")
 public class ValorantAgentController {
 
-    private ValorantAgentService valorantAgentService;
+    private final ValorantAgentService valorantAgentService;
+
+    public ValorantAgentController(ValorantAgentService valorantAgentService) {
+        this.valorantAgentService = valorantAgentService;
+    }
 
     @GetMapping
     public List<Agent> getAllAgents(){
@@ -21,7 +25,7 @@ public class ValorantAgentController {
     }
 
     @GetMapping("/{id}")
-    public Agent getAgentByUUID(@PathVariable String uuid){
+    public Agent getAgentByUUID(@PathVariable("id") String uuid){
         return valorantAgentService.getAgentByUuid(uuid);
     }
 }
