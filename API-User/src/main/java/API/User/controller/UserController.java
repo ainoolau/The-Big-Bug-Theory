@@ -25,9 +25,32 @@ public class UserController {
 
     private final UserService userService;
 
+    // DOCUMENTAÇÃO PARA CRIAR USUÁRIO - task S06T08
+    @Operation(
+            summary = "Criar usuário",
+            description = "Cria um novo usuário no sistema a partir dos dados enviados no corpo da requisição.",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "201",
+                            description = "Usuário criado com sucesso",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = UserResponseDTO.class)
+                            )
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Erro ao criar usuário (e-mail já cadastrado ou dados inválidos)",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = ErrorResponse.class)
+                            )
+                    )
+            }
+    )
     @PostMapping
     public ResponseEntity<UserResponseDTO> create(@RequestBody @Valid UserCreateDTO dto) {
-        return ResponseEntity.ok(userService.create(dto));
+        return ResponseEntity.status(201).body(userService.create(dto));
     }
 
     // Documentação adicionada para a task S06T07
