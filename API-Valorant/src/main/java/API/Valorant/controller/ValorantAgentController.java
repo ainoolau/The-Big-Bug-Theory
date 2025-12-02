@@ -30,6 +30,10 @@ public class ValorantAgentController {
         this.valorantAgentService = valorantAgentService;
     }
 
+    @Operation(summary = "Buscar todos os agentes", description = "Retorna uma lista de todos os agentes do Valorant.")
+    @ApiResponse(responseCode = "200", description = "Lista de agentes retornada com sucesso",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = Agent.class)))
     @GetMapping
     public List<Agent> getAllAgents(){
         return  valorantAgentService.getAllAgents();
