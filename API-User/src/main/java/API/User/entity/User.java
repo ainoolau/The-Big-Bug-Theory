@@ -5,6 +5,7 @@ import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.time.LocalDate; // Novo import para data de nascimento
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
@@ -32,6 +33,9 @@ public class User {
 
     @Column(name = "senha", nullable = false)
     private String password;
+
+    @Column(name = "data_nascimento", nullable = false)
+    private LocalDate dateOfBirth;
 
     @CreatedDate
     @Column(name = "data_e_hora_cadastro", nullable = false, updatable = false)

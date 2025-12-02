@@ -58,6 +58,7 @@ public class UserService {
 
         user.setName(dto.name());
         user.setEmail(dto.email());
+        user.setDateOfBirth(dto.dateOfBirth());
 
         // Salva a nova senha como texto simples (raw password)
         user.setPassword(dto.password());

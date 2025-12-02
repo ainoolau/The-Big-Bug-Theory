@@ -2,7 +2,7 @@ package API.User.dto;
 
 import jakarta.validation.constraints.*;
 
-import java.time.LocalDate;
+import java.time.LocalDate; // Import necessário
 
 public record UserCreateDTO(
 
@@ -21,6 +21,5 @@ public record UserCreateDTO(
 
         @NotNull(message = "A data de nascimento é obrigatória")
         @Past(message = "A data de nascimento deve ser uma data no passado")
-        LocalDate dataNascimento
-
+        LocalDate dateOfBirth
 ){}
