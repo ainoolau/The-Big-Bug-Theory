@@ -18,6 +18,7 @@ public class UserMapper {
                 .name(dto.name())
                 .email(dto.email())
                 .password(dto.password())
+                .dateOfBirth(dto.dateOfBirth())
                 .build();
     }
 
