@@ -57,4 +57,16 @@ public class ApiExceptionHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(errorResponse);
     }
+
+    @ExceptionHandler(UserPasswordException.class)
+    public ResponseEntity<ErrorResponse> handlePasswordException(UserPasswordException e, HttpServletRequest request) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                e.getMessage(),
+                request,
+                HttpStatus.BAD_REQUEST.value()
+        );
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorResponse);
+    }
 }

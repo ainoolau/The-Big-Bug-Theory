@@ -3,6 +3,7 @@ package API.User.controller;
 import API.User.dto.ErrorResponse;
 import API.User.dto.UserCreateDTO;
 import API.User.dto.UserResponseDTO;
+import API.User.dto.UserUpdatePasswordDTO;
 import API.User.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,6 @@ public class UserController {
 
     private final UserService userService;
 
-    // DOCUMENTAÇÃO PARA CRIAR USUÁRIO - task S06T08
     @Operation(
             summary = "Criar usuário",
             description = "Cria um novo usuário no sistema a partir dos dados enviados no corpo da requisição.",
@@ -53,7 +53,6 @@ public class UserController {
         return ResponseEntity.status(201).body(userService.create(dto));
     }
 
-    // Documentação adicionada para a task S06T07
     @Operation(summary = "Lista todos os usuários cadastrados", description = "Retorna uma lista de todos os usuários no sistema.")
     @ApiResponse(responseCode = "200", description = "Lista de usuários retornada com sucesso",
             content = @Content(mediaType = "application/json",
@@ -71,6 +70,38 @@ public class UserController {
     @PutMapping("/{id}")
     public ResponseEntity<UserResponseDTO> update(@PathVariable UUID id, @RequestBody @Valid UserCreateDTO dto) {
         return ResponseEntity.ok(userService.update(id, dto));
+    }
+
+    @Operation(
+            summary = "Atualizar senha do usuário",
+            description = "Atualiza a senha de um usuário existente, requer a senha atual e a nova senha (com confirmação).",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "204",
+                            description = "Senha atualizada com sucesso."
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Erro de validação (ex: senha atual incorreta, nova senha e confirmação não coincidem, ou erro de validação do DTO).",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = ErrorResponse.class)
+                            )
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Usuário não encontrado.",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = ErrorResponse.class)
+                            )
+                    )
+            }
+    )
+    @PatchMapping("/{id}/password")
+    public ResponseEntity<Void> updatePassword(@PathVariable UUID id, @RequestBody @Valid UserUpdatePasswordDTO dto) {
+        userService.updatePassword(id, dto);
+        return ResponseEntity.noContent().build();
     }
 
     @Operation(summary = "Deleta um usuário pelo ID", description = "Remove um usuário existente do sistema usando seu UUID.")
