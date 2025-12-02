@@ -2,7 +2,7 @@ package API.User.dto;
 
 import jakarta.validation.constraints.*;
 
-import java.time.LocalDate; // Import necessário
+import java.time.LocalDate;
 
 public record UserCreateDTO(
 
