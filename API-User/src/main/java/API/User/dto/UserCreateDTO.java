@@ -1,8 +1,8 @@
 package API.User.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
+
+import java.time.LocalDate;
 
 public record UserCreateDTO(
 
@@ -17,6 +17,10 @@ public record UserCreateDTO(
 
         @NotBlank(message = "A senha é obrigatória")
         @Size(min = 6, max = 25, message = "A senha deve ter entre 6 e 25 caracteres")
-        String password
+        String password,
+
+        @NotNull(message = "A data de nascimento é obrigatória")
+        @Past(message = "A data de nascimento deve ser uma data no passado")
+        LocalDate dataNascimento
 
 ){}
