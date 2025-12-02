@@ -27,18 +27,13 @@ public class ValorantWeaponService {
 
     public Weapon getWeaponByUuid(String uuid) {
         String url = baseUrl + "/weapons/" + uuid;
-        try {
-            WeaponDataModel response = restTemplate.getForObject(url, WeaponDataModel.class);
-            if (response != null) {
-                return response.getData();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+
+        WeaponDataModel response = restTemplate.getForObject(url, WeaponDataModel.class);
+
+        if (response != null) {
+            return response.getData();
         }
+
         return null;
     }
-
-
-
-
 }
