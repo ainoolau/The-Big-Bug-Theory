@@ -2,9 +2,11 @@ package API.User.service;
 
 import API.User.dto.UserCreateDTO;
 import API.User.dto.UserResponseDTO;
+import API.User.dto.UserUpdatePasswordDTO;
 import API.User.entity.User;
 import API.User.exception.UserCreationException;
 import API.User.exception.UserNotFoundException;
+import API.User.exception.UserPasswordException;
 import API.User.mapper.UserMapper;
 import API.User.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -73,5 +75,24 @@ public class UserService {
             throw new UserNotFoundException("Usuário não encontrado");
         }
         userRepository.deleteById(id);
+    }
+
+    @Transactional
+    public void updatePassword(UUID id, UserUpdatePasswordDTO dto) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("Usuário não encontrado"));
+
+        if (!user.getPassword().equals(dto.currentPassword())) {
+            throw new UserPasswordException("Senha atual incorreta.");
+        }
+
+        if (!dto.newPassword().equals(dto.confirmPassword())) {
+            throw new UserPasswordException("A nova senha e a confirmação de senha não coincidem.");
+        }
+
+        // Salva a nova senha como texto simples (raw password)
+        user.setPassword(dto.newPassword());
+
+        userRepository.save(user);
     }
 }
