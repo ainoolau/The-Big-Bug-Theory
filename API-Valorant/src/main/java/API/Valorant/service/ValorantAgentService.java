@@ -20,13 +20,10 @@ public class ValorantAgentService {
     public List<AgentDTO> getAllAgents() {
         List<AgentResponse> agentResponseList = valorantClient.getAllAgents();
 
-        List<AgentDTO> agentDTOList =
-                agentResponseList
-                        .stream()
-                        .map(agentResponse -> AgentDTOMapper.map(agentResponse))
-                        .collect(Collectors.toList());
-
-        return agentDTOList;
+        return agentResponseList
+                .stream()
+                .map(agentResponse -> AgentDTOMapper.map(agentResponse))
+                .collect(Collectors.toList());
     }
 
     // busca um único agente pelo UUID

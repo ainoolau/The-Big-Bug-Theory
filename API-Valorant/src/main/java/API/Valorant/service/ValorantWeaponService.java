@@ -20,13 +20,10 @@ public class ValorantWeaponService {
     public List<WeaponDTO> getAllWeapons() {
         List<WeaponResponse> weaponResponseList = valorantClient.getAllWeapons();
 
-        List<WeaponDTO> weaponDTOList =
-                weaponResponseList
-                        .stream()
-                        .map(weaponResponse -> WeaponDTOMapper.map(weaponResponse))
-                        .collect(Collectors.toList());
-
-        return weaponDTOList;
+        return weaponResponseList
+                .stream()
+                .map(weaponResponse -> WeaponDTOMapper.map(weaponResponse))
+                .collect(Collectors.toList());
     }
 
     // busca uma unica arma pelo UUID
