@@ -1,47 +1,39 @@
 package API.Valorant.service;
 
-import API.Valorant.entity.Agent;
-import API.Valorant.model.AllAgentsDataModel;
-import API.Valorant.model.AgentDataModel;
-import org.springframework.beans.factory.annotation.Value;
+import API.Valorant.client.ValorantClient;
+import API.Valorant.client.response.AgentResponse;
+import API.Valorant.dto.AgentDTO;
+import API.Valorant.mapper.AgentDTOMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ValorantAgentService {
 
-    private final RestTemplate restTemplate;
-
-    @Value("${valorant.api.url.base}")
-    private String baseUrl;
-
-    public ValorantAgentService(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
-    }
+    @Autowired
+    private ValorantClient valorantClient;
 
     // lista todos os agentes
-    public List<Agent> getAllAgents() {
-        String url = baseUrl + "/agents";
-        AllAgentsDataModel response = restTemplate.getForObject(url, AllAgentsDataModel.class);
+    public List<AgentDTO> getAllAgents() {
+        List<AgentResponse> agentResponseList = valorantClient.getAllAgents();
 
-        if (response != null) {
-            return response.getData();
-        }
+        List<AgentDTO> agentDTOList =
+                agentResponseList
+                        .stream()
+                        .map(agentResponse -> AgentDTOMapper.map(agentResponse))
+                        .collect(Collectors.toList());
 
-        return List.of();
+        return agentDTOList;
     }
 
     // busca um único agente pelo UUID
-    public Agent getAgentByUuid(String uuid) {
-        String url = baseUrl + "/agents/" + uuid;
+    public AgentDTO getAgentByUuid(String uuid) {
+        AgentResponse agentResponse = valorantClient.getAgentByUuid(uuid);
 
-        AgentDataModel response = restTemplate.getForObject(url, AgentDataModel.class);
-
-        if (response != null) {
-            return response.getData();
-        }
-
-        return null;
+        return AgentDTOMapper.map(agentResponse);
     }
+
 }

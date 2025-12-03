@@ -1,14 +1,14 @@
 package API.Valorant.controller;
 
-import API.Valorant.dto.AgentResponseDTO;
+import API.Valorant.dto.AgentDTO;
 import API.Valorant.dto.ErrorMessage;
-import API.Valorant.entity.Agent;
 import API.Valorant.service.ValorantAgentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,10 +33,12 @@ public class ValorantAgentController {
     @Operation(summary = "Buscar todos os agentes", description = "Retorna uma lista de todos os agentes do Valorant.")
     @ApiResponse(responseCode = "200", description = "Lista de agentes retornada com sucesso",
             content = @Content(mediaType = "application/json",
-                    schema = @Schema(implementation = Agent.class)))
+                    schema = @Schema(implementation = AgentDTO.class)))
     @GetMapping
-    public List<Agent> getAllAgents(){
-        return  valorantAgentService.getAllAgents();
+    public ResponseEntity<List<AgentDTO>> getAllAgents() {
+        List<AgentDTO> agentDTOList = valorantAgentService.getAllAgents();
+
+        return ResponseEntity.ok(agentDTOList);
     }
 
     @Operation(
@@ -48,7 +50,7 @@ public class ValorantAgentController {
                             description = "Agente encontrado com sucesso",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = AgentResponseDTO.class)
+                                    schema = @Schema(implementation = AgentDTO.class)
                             )
                     ),
                     @ApiResponse(
@@ -62,7 +64,10 @@ public class ValorantAgentController {
             }
     )
     @GetMapping("/{id}")
-    public Agent getAgentByUUID(@PathVariable("id") String uuid){
-        return valorantAgentService.getAgentByUuid(uuid);
+    public ResponseEntity<AgentDTO> getAgentByUUID(@PathVariable("id") String uuid) { //ResponseEntity = objeto que representa uma resposta HTTP completa
+        AgentDTO agentDTO = valorantAgentService.getAgentByUuid(uuid);
+
+        return ResponseEntity.ok(agentDTO);
     }
+
 }

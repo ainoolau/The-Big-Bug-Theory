@@ -1,4 +1,4 @@
-package API.Valorant.entity;
+package API.Valorant.client.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
@@ -9,9 +9,9 @@ import java.util.List;
 @Setter
 @Getter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Agent {
+public class AgentResponse {
     private String uuid;
     private String displayName;
     private String description;
-    private List<Ability> abilities;
+    private List<AbilityResponse> abilities;
 }

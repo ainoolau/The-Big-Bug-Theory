@@ -1,39 +1,39 @@
 package API.Valorant.service;
 
-import API.Valorant.entity.Weapon;
-import API.Valorant.model.AllWeaponsDataModel;
-import API.Valorant.model.WeaponDataModel;
+import API.Valorant.client.ValorantClient;
+import API.Valorant.client.response.WeaponResponse;
+import API.Valorant.dto.WeaponDTO;
+import API.Valorant.mapper.WeaponDTOMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ValorantWeaponService {
 
     @Autowired
-    private RestTemplate restTemplate;
+    private ValorantClient valorantClient;
 
-    @Value("${valorant.api.url.base}")
-    private String baseUrl;
+    // lista todas as armas
+    public List<WeaponDTO> getAllWeapons() {
+        List<WeaponResponse> weaponResponseList = valorantClient.getAllWeapons();
 
-    public List<Weapon> getAllWeapons() {
-        String url = baseUrl + "/weapons";
-        AllWeaponsDataModel response = restTemplate.getForObject(url, AllWeaponsDataModel.class);
-        return response.getData();
+        List<WeaponDTO> weaponDTOList =
+                weaponResponseList
+                        .stream()
+                        .map(weaponResponse -> WeaponDTOMapper.map(weaponResponse))
+                        .collect(Collectors.toList());
+
+        return weaponDTOList;
     }
 
-    public Weapon getWeaponByUuid(String uuid) {
-        String url = baseUrl + "/weapons/" + uuid;
+    // busca uma unica arma pelo UUID
+    public WeaponDTO getWeaponByUuid(String uuid) {
+        WeaponResponse weaponResponse = valorantClient.getWeaponByUuid(uuid);
 
-        WeaponDataModel response = restTemplate.getForObject(url, WeaponDataModel.class);
-
-        if (response != null) {
-            return response.getData();
-        }
-
-        return null;
+        return WeaponDTOMapper.map(weaponResponse);
     }
+
 }
