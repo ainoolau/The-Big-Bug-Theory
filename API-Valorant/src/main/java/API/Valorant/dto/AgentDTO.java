@@ -1,6 +1,5 @@
 package API.Valorant.dto;
 
-import API.Valorant.client.response.AbilityResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,9 +11,9 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class AgentResponseDTO {
+public class AgentDTO {
     public String uuid;
     public String displayName;
     public String description;
-    public List<AbilityResponse> abilities;
+    public List<AbilityDTO> abilities;
 }
