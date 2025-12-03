@@ -2,7 +2,7 @@ package API.Valorant.controller;
 
 import API.Valorant.dto.AgentDTO;
 import API.Valorant.service.ValorantAgentService;
-import API.Valorant.stub.AgentDTOStub;
+import API.Valorant.stub.dto.AgentDTOStub;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

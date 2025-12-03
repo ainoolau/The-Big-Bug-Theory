@@ -1,8 +1,11 @@
 package API.Valorant.client.response;
 
-import lombok.Getter;
+import lombok.*;
 
-@Getter
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ApiResponse<T> { //tipo generico: passa o tipo quando instancia o obj.
     private T data;
 }

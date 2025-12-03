@@ -24,7 +24,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import API.Valorant.dto.WeaponDTO;
 import API.Valorant.service.ValorantWeaponService;
-import API.Valorant.stub.WeaponDTOStub;
+import API.Valorant.stub.dto.WeaponDTOStub;
 
 @ExtendWith(MockitoExtension.class)
 class ValorantWeaponControllerTest {
